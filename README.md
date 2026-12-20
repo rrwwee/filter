@@ -1,6 +1,27 @@
-# Model evaluation prototype
+# Filter
 
-Throwaway browser harness for the decision ticket **Evaluate candidate models against real filtering instructions**. This is not a production extension and does not establish X filtering quality.
+I wanted to filter my feed on X by typing out a few rules like “Hide promotions or ads”. I built a browser prototype to try out small models locally, then fine-tuned Laya in PyTorch.
+
+## Same post, opposite instructions
+
+I gave each model the same post twice. Could it keep the post under one set of rules and hide it under the other?
+
+The two fine-tuned models were less than a percentage point apart on overall accuracy. One got both decisions right **once in 45 pairs**. The other managed it **41 times**, but let a lot more unwanted posts through.
+
+| On the same test set | Original Laya | Earlier fine-tune | Later fine-tune |
+| --- | ---: | ---: | ---: |
+| Overall accuracy | 53.3% | 67.2% | 66.6% |
+| Both decisions right | 11/45 | **1/45** | **41/45** |
+| Correct keep decisions | 674/999 | 571/999 | 812/999 |
+| Correct hide decisions | 261/756 | 608/756 | 357/756 |
+
+I tested 1,755 combinations of posts and instructions at the default threshold. I used 47 posts in total (15 from my feed and 32 written to test edge cases). An AI assistant labelled the examples.
+
+[Read the fine-tuning report](measurements/fine-tuning-report.md) · [Check the numbers](#reproduce-the-public-evidence-checks) · [See the training code](prototypes/model-finetuning/compositional_experiment.py)
+
+## Run the browser prototype
+
+The prototype lets you test models on individual posts. The fine-tuned models above ran separately in Python.
 
 Run from this directory:
 
